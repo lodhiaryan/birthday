@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(ellipse at 20% 45%, #78145e 0%, transparent 42%),
+        radial-gradient(ellipse at 85% 80%, #651c38 0%, transparent 40%),
+        linear-gradient(130deg, #260b25, #4b102d, #220d26);
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 750px;
+    margin: auto;
+    padding: 0 15px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #f27acb;
+    margin-right: 7px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #e8c8d8;
+    font-size: 10px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff77d3;
+}
+
+.nav-links .active {
+    color: #ff77d3;
+    border-bottom: 2px solid #ff77d3;
+    padding-bottom: 9px;
+}
+
+/* WAVES */
+
+.waves {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    left: -50%;
+    border-radius: 45%;
+    border-top: 1px solid rgba(255, 185, 225, 0.12);
+    animation: waveMove 12s linear infinite;
+}
+
+.wave:nth-child(1) {
+    top: 30px;
+}
+
+.wave:nth-child(2) {
+    top: 65px;
+    animation-duration: 17s;
+    animation-direction: reverse;
+}
+
+.wave:nth-child(3) {
+    top: 100px;
+    animation-duration: 21s;
+}
+
+@keyframes waveMove {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* HERO */
+
+.hero {
+    min-height: calc(100vh - 65px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-heading {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #f4a5d4;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 78px);
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+h1 .second-line {
+    display: block;
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(90deg, #e58cdd, #ffb4a2, #f5c477);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-top: 5px;
+}
+
+.description {
+    font-size: 13px;
+    line-height: 2;
+    color: #e5cbd9;
+    margin-top: 25px;
+}
+
+.description strong {
+    color: #ffd08d;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    margin: 30px auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.time {
+    min-width: 75px;
+    padding: 10px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.time span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #ffb5db;
+}
+
+.time small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #dcb8d0;
+}
+
+/* BUTTONS */
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 11px;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.primary {
+    background: linear-gradient(90deg, #e72da9, #bd2aaf);
+    color: #fff;
+    border: none;
+    box-shadow: 0 0 20px rgba(237, 45, 177, 0.3);
+}
+
+.secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(255, 100, 200, 0.5);
+}
+
+/* FLOATING PARTICLES */
+
+.particle {
+    position: absolute;
+    background: white;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fff;
+    opacity: 0.5;
+    animation: float 5s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); opacity: 0.2; }
+    50% { transform: translateY(-35px); opacity: 0.8; }
+}
+
+/* BOTTOM SCROLL */
+
+.scroll {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e8b5d6;
+    font-size: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -10px); }
+}
+
+/* MESSAGE */
+
+#notice {
+    position: fixed;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #57163f;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: none;
+    z-index: 20;
+    width: max-content;
+    max-width: 90%;
+}
+
+@media(max-width: 600px) {
+    nav {
+        height: auto;
+        padding: 18px 12px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: calc(100vh - 100px);
+    }
+
+    .description {
+        font-size: 11px;
+    }
+
+    .time {
+        min-width: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">
+        <span>♡</span> My Love
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#surface" class="active">Surface</a></li>
+        <li><a href="memories.html">Our Memories</a></li>
+       <li>
+  <a href="gallery.html">
+    <button style="background: transparent; border: none; color: inherit; font: inherit; cursor: pointer;">Our Gallery 📸</button>
+  </a>
+</li>
+
+        <li><a href="letter.html">The Letter</a></li>
+  
+
+        <li><a href="wishes.html">
+    <button style="background: transparent; border: none; color: inherit; font: inherit; cursor: pointer;">Birthday Wishes 💗</button>
+</a></li>
+    </ul>
+</nav>
+
+<!-- ANIMATED WAVES -->
+
+<div class="waves">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+</div>
+
+<!-- FLOATING PARTICLES -->
+
+<div class="particle" style="top:20%;left:14%"></div>
+<div class="particle" style="top:65%;left:12%;animation-delay:2s"></div>
+<div class="particle" style="top:75%;left:80%;animation-delay:1s"></div>
+<div class="particle" style="top:35%;left:90%;animation-delay:3s"></div>
+<div class="particle" style="top:85%;left:45%;animation-delay:2s"></div>
+<div class="particle" style="top:55%;left:65%;animation-delay:1s"></div>
+<div class="particle" style="top:25%;left:30%;animation-delay:4s"></div>
+
+<!-- MAIN HERO -->
+
+<section class="hero" id="surface">
+
+    <div class="content">
+
+        <p class="small-heading">
+            — A MESSAGE CARRIED IN ON THE TIDE, FOR YOU —
+        </p>
+
+        <h1>
+            Happy Birthday,
+            <span class="second-line">
+                My Favorite Person
+            </span>
+        </h1>
+
+        <p class="description">
+            Somewhere past the breakers, there's a letter that's been waiting for today.<br>
+            Scroll down — the tide is coming in, and it brought something special for
+            <strong>you.</strong>
+        </p>
+
+        <!-- COUNTDOWN -->
+
+        <div class="countdown">
+
+            <div class="time">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <a href="#countdown" class="btn primary">
+                Begin the Descent ↓
+            </a>
+
+            <button class="btn secondary" onclick="showLetterMessage()">
+                Jump Straight to the Letter
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="scroll">♧</div>
+
+</section>
+
+<div id="notice">
+    Your special letter is coming soon ❤️
+</div>
+
+<script>
+
+// CHANGE THIS TO YOUR FRIEND'S BIRTHDAY
+
+const birthday = new Date("2026-12-01T00:00:00").getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const distance = birthday - now;
+
+    if (distance <= 0) {
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+
+        document.querySelector(".small-heading").innerText =
+            "— TODAY IS YOUR SPECIAL DAY —";
+
+        document.querySelector(".description").innerHTML =
+            "The wait is over! Happy Birthday, my favorite person! ❤️";
+
+        return;
+    }
+
+    document.getElementById("days").innerText =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").innerText =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").innerText =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").innerText =
+        Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// LETTER BUTTON
+
+function showLetterMessage() {
+    const notice = document.getElementById("notice");
+
+    notice.style.display = "block";
+
+    setTimeout(() => {
+        notice.style.display = "none";
+    }, 2500);
+}
+
+</script>
+
+</body>
+</html>

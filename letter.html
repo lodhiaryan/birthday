@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #210010, #65002f, #a00050);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    color: #ff91bb;
+    font-size: clamp(30px, 6vw, 45px);
+    text-shadow: 0 0 20px #ff1493;
+}
+
+header p {
+    color: #ffc0d9;
+    margin-top: 10px;
+}
+
+.envelope-container {
+    cursor: pointer;
+    text-align: center;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: #ff4d94;
+    border-radius: 8px;
+    box-shadow: 0 0 30px #ff149377;
+    transition: 0.5s;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #ff8cba;
+    transform-origin: top;
+    transition: 0.5s;
+    z-index: 3;
+}
+
+.envelope:after {
+    content: "💗";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    z-index: 4;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+}
+
+.envelope-text {
+    margin-top: 20px;
+    color: #ffb6d2;
+    font-size: 17px;
+}
+
+.letter {
+    display: none;
+    width: 100%;
+    max-width: 550px;
+    background: #fff0f5;
+    color: #720038;
+    padding: 35px 28px;
+    border-radius: 15px;
+    box-shadow: 0 0 35px #ff149388;
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #d60060;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    font-weight: bold;
+    color: #d60060;
+    margin-top: 25px;
+}
+
+.back-btn {
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: linear-gradient(45deg, #ff0066, #ff4d94);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    box-shadow: 0 0 20px #ff69a6;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin-top: 35px;
+    color: #ffb6d2;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>A Special Letter For You 💗</h1>
+    <p>Something special is waiting inside... ✨</p>
+</header>
+
+<div class="envelope-container" id="envelopeContainer"
+     onclick="openLetter()">
+
+    <div class="envelope" id="envelope"></div>
+
+    <p class="envelope-text">
+        💌 Click to open your letter 💌
+    </p>
+</div>
+
+<div class="letter" id="letter">
+
+    <h2>Happy Birthday, My Special Person! ❤️</h2>
+
+    <p>Dear You, 💗</p>
+
+    <p>
+        First of all, a very very Happy Birthday!
+        🥳🎂
+    </p>
+
+    <p>
+        Today is your special day, and I just want to
+        remind you how special you are. You bring so
+        much happiness, smiles and beautiful moments
+        into my life.
+    </p>
+
+    <p>
+        I hope your life is always filled with happiness,
+        love, success and endless reasons to smile.
+        May all your dreams come true.
+    </p>
+
+    <p>
+        Thank you for being such a beautiful part of
+        my life. Every memory with you is something
+        I will always cherish. ❤️
+    </p>
+
+    <p>
+        Keep smiling, keep shining and always stay
+        the amazing person you are.
+    </p>
+
+    <p>
+        Once again, Happy Birthday! 🎀
+        May this year be your most beautiful year ever.
+    </p>
+
+    <div class="signature">
+        With Lots of Love 💕<br>
+        Forever Yours ❤️
+    </div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">
+    ← Go Back
+</button>
+
+<footer>
+    Made with love, just for you 💗
+</footer>
+
+<script>
+
+let opened = false;
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("envelopeContainer")
+            .style.display = "none";
+
+        document.getElementById("letter")
+            .style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 600);
+}
+
+// Floating hearts
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #250014, #65002f, #a00050);
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 55px 15px 30px;
+}
+
+header h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    color: #ff8cba;
+    text-shadow: 0 0 20px #ff1493;
+}
+
+header p {
+    color: #ffc0d9;
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+.heart {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.upload-section {
+    text-align: center;
+    background: #570026;
+    border: 1px solid #ff4d94;
+    box-shadow: 0 0 25px #ff149355;
+    border-radius: 20px;
+    padding: 25px;
+    width: 90%;
+    max-width: 450px;
+    margin: 15px auto 40px;
+}
+
+.upload-section h2 {
+    color: #ff9fc6;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    width: 100%;
+    margin: 15px 0;
+    color: white;
+}
+
+button {
+    background: linear-gradient(45deg, #ff0066, #ff4d94);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px #ff69a6;
+}
+
+.gallery-title {
+    text-align: center;
+    font-size: 28px;
+    color: #ff9fc6;
+    margin-bottom: 25px;
+}
+
+.gallery {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    padding-bottom: 50px;
+}
+
+.photo-card {
+    background: #4d0025;
+    border: 1px solid #ff4d94;
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow: 0 0 15px #ff149344;
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 25px #ff1493aa;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.photo-card p {
+    color: #ffc0d9;
+    padding: 12px 0 5px;
+}
+
+.delete-btn {
+    margin: 8px 0;
+    background: #a00040;
+    padding: 8px 18px;
+}
+
+#viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 0, 8, 0.96);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#viewer img {
+    max-width: 95%;
+    max-height: 85vh;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #ff1493;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+.back {
+    text-align: center;
+    padding: 15px 15px 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #210010;
+    color: #ff9fc6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="heart">💗 ✨ 💗</div>
+    <h1>Our Beautiful Memories</h1>
+    <p>Every picture holds a special moment ❤️</p>
+</header>
+
+<section class="upload-section">
+    <h2>📸 Add Your Memories</h2>
+    <input type="file" id="fileInput" accept="image/*" multiple>
+    <button onclick="uploadPhotos()">Upload Photos 💕</button>
+</section>
+
+<h2 class="gallery-title">♡ Our Special Moments ♡</h2>
+
+<div cla
+<div class="gallery-container">
+    <div class="gallery-item">
+        <img 
+            src="images/20261023_145837.jpg"
+            alt="Birthday Memory"
+        >
+        <p>Beautiful Memories ❤️</p>
+    </div>
+</div>
+
+<style>
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 20px;
+    padding: 20px;
+}
+
+.gallery-item {
+    background: #3b102b;
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.gallery-item p {
+    color: #ffb6d9;
+    font-size: 17px;
+}
+</style>
+
+
+<div class="back">
+    <button onclick="history.back()">← Go Back</button>
+</div>
+
+<div id="viewer" onclick="closeViewer()">
+    <span class="close">&times;</span>
+    <img id="fullImage" src="" alt="Memory">
+</div>
+
+<footer>
+    Made with endless love 💗 | Forever Memories
+</footer>
+
+<script>
+let photos = JSON.parse(
+    localStorage.getItem("birthdayPhotos") || "[]"
+);
+
+function displayPhotos() {
+    const gallery = document.getElementById("gallery");
+    gallery.innerHTML = "";
+
+    photos.forEach((photo, index) => {
+        const card = document.createElement("div");
+        card.className = "photo-card";
+
+        const img = document.createElement("img");
+        img.src = photo;
+        img.alt = "Birthday memory";
+        img.onclick = () => openViewer(photo);
+
+        const caption = document.createElement("p");
+        caption.textContent = "💗 Beautiful Memory 💗";
+
+        const del = document.createElement("button");
+        del.textContent = "Delete 🗑️";
+        del.className = "delete-btn";
+        del.onclick = () => deletePhoto(index);
+
+        card.append(img, caption, del);
+        gallery.appendChild(card);
+    });
+}
+
+function uploadPhotos() {
+    const files = Array.from(
+        document.getElementById("fileInput").files
+    ).filter(file => file.type.startsWith("image/"));
+
+    if (!files.length) {
+        alert("Please select some photos!");
+        return;
+    }
+
+    if (files.length + photos.length > 30) {
+        alert("Maximum 30 photos allowed in this demo.");
+        return;
+    }
+
+    let loaded = 0;
+    let newPhotos = [];
+
+    files.forEach(file => {
+        const reader = new FileReader();
+
+        reader.onload = e => {
+            newPhotos.push(e.target.result);
+            loaded++;
+
+            if (loaded === files.length) {
+                photos.push(...newPhotos);
+
+                try {
+                    localStorage.setItem(
+                        "birthdayPhotos",
+                        JSON.stringify(photos)
+                    );
+                    displayPhotos();
+                    document.getElementById("fileInput").value = "";
+                    alert("Memories uploaded successfully! 💗");
+                } catch (error) {
+                    photos.splice(photos.length - newPhotos.length);
+                    alert("Storage is full. Try fewer or smaller photos.");
+                    displayPhotos();
+                }
+            }
+        };
+
+        reader.onerror = () => {
+            loaded++;
+            if (loaded === files.length) {
+                alert("Some photos could not be loaded.");
+            }
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
+function deletePhoto(index) {
+    if (confirm("Delete this beautiful memory?")) {
+        photos.splice(index, 1);
+        localStorage.setItem(
+            "birthdayPhotos",
+            JSON.stringify(photos)
+        );
+        displayPhotos();
+    }
+}
+
+function openViewer(src) {
+    document.getElementById("fullImage").src = src;
+    document.getElementById("viewer").style.display = "flex";
+}
+
+function closeViewer() {
+    document.getElementById("viewer").style.display = "none";
+    document.getElementById("fullImage").src = "";
+}
+
+displayPhotos();
+</script>
+
+</body>
+</html>

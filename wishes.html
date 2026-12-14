@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Wishes 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #210010, #65002f, #a00050);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 55px 15px 35px;
+}
+
+header h1 {
+    color: #ff91bb;
+    font-size: clamp(32px, 6vw, 48px);
+    text-shadow: 0 0 20px #ff1493;
+}
+
+header p {
+    color: #ffc0d9;
+    margin-top: 12px;
+}
+
+.container {
+    max-width: 1000px;
+    width: 90%;
+    margin: auto;
+}
+
+.wish-card {
+    background: linear-gradient(135deg, #60002d, #920044);
+    border: 1px solid #ff4d94;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 0 20px #ff149344;
+    transition: 0.3s;
+}
+
+.wish-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 30px #ff149388;
+}
+
+.wish-card h2 {
+    color: #ff9fc6;
+    margin-bottom: 12px;
+}
+
+.wish-card p {
+    color: #ffe0ec;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.surprise {
+    text-align: center;
+    padding: 35px 20px;
+    background: #4d0025;
+    border: 1px solid #ff4d94;
+    border-radius: 20px;
+    margin: 35px auto;
+    box-shadow: 0 0 25px #ff149355;
+}
+
+.surprise h2 {
+    color: #ff91bb;
+    margin-bottom: 15px;
+}
+
+button {
+    background: linear-gradient(45deg, #ff0066, #ff4d94);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 20px #ff69a6;
+}
+
+#specialWish {
+    display: none;
+    color: #ffc0d9;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 25px;
+    animation: fade 1s ease;
+}
+
+.back {
+    text-align: center;
+    padding: 10px 0 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #210010;
+    color: #ff9fc6;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 6s linear forwards;
+    z-index: -1;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Birthday Wishes 💗</h1>
+    <p>A little collection of wishes, just for you ✨</p>
+</header>
+
+<div class="container">
+
+    <div class="wish-card">
+        <div class="icon">🎂</div>
+        <h2>Happiest Birthday!</h2>
+        <p>
+            May your special day be filled with happiness,
+            laughter, beautiful memories and endless love.
+            You deserve all the wonderful things in this world!
+        </p>
+    </div>
+
+    <div class="wish-card">
+        <div class="icon">🌸</div>
+        <h2>May Your Dreams Come True</h2>
+        <p>
+            May every dream you have turn into reality.
+            May every step you take bring you closer to success
+            and may you always find reasons to smile.
+        </p>
+    </div>
+
+    <div class="wish-card">
+        <div class="icon">❤️</div>
+        <h2>Lots of Love</h2>
+        <p>
+            I hope you always stay surrounded by people
+            who love you, support you and make you feel
+            special. You deserve endless love!
+        </p>
+    </div>
+
+    <div class="wish-card">
+        <div class="icon">✨</div>
+        <h2>A Beautiful New Beginning</h2>
+        <p>
+            Another year, another chapter, and another
+            opportunity to create unforgettable memories.
+            Keep shining and never stop being yourself!
+        </p>
+    </div>
+
+    <div class="surprise">
+        <h2>💌 One Special Wish For You</h2>
+
+        <p>
+            There is something special waiting for you...
+        </p>
+
+        <button onclick="showWish()">
+            Open Your Surprise 💗
+        </button>
+
+        <div id="specialWish">
+            You are one of the most beautiful parts of my life.
+            I wish I could make every moment of your life
+            as special as you make mine.
+
+            <br><br>
+
+            Keep smiling, because your smile means a lot! ❤️
+
+            <br><br>
+
+            Happy Birthday Once Again! 🎂💖
+        </div>
+    </div>
+
+</div>
+
+<div class="back">
+    <button onclick="history.back()">← Go Back</button>
+</div>
+
+<footer>
+    Made with endless love 💗
+    <br>
+    Happy Birthday! 🎀
+</footer>
+
+<script>
+
+function showWish() {
+    const wish = document.getElementById("specialWish");
+
+    wish.style.display = "block";
+
+    document.querySelector(".surprise button")
+        .style.display = "none";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>

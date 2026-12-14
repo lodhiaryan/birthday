@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Beautiful Memories ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 30%, #70164e, transparent 45%),
+        linear-gradient(135deg, #210b25, #48132f, #180b23);
+}
+
+/* NAVBAR */
+
+nav {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    color: #ffacd9;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.header small {
+    color: #f5a4d6;
+    letter-spacing: 4px;
+}
+
+.header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 7vw, 70px);
+    margin: 20px 0;
+    font-weight: 500;
+}
+
+.header h1 span {
+    color: #f3a3d4;
+    font-style: italic;
+}
+
+.header p {
+    color: #e9cbdc;
+    font-size: 13px;
+}
+
+/* UPLOAD AREA */
+
+.upload-area {
+    max-width: 750px;
+    margin: 20px auto 60px;
+    padding: 35px 20px;
+    border: 1px dashed #ed8fc9;
+    border-radius: 20px;
+    text-align: center;
+    background: #ffffff08;
+    width: 90%;
+}
+
+.upload-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.upload-area h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.upload-area p {
+    color: #dcbcd0;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #e72da9, #bd2aaf);
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#videoInput {
+    display: none;
+}
+
+/* MEMORY CARDS */
+
+.memories {
+    max-width: 1100px;
+    padding: 20px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    margin-bottom: 35px;
+    color: #ffb5dc;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px #ed43ae25;
+}
+
+.card video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: black;
+}
+
+.card-info {
+    padding: 18px;
+}
+
+.card-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #ffb5dc;
+}
+
+.card-info p {
+    font-size: 12px;
+    color: #d9c0d1;
+    margin-top: 7px;
+    word-break: break-word;
+}
+
+.delete-btn {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid #ef7ab8;
+    color: #ffb5dc;
+    padding: 7px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #bd2aaf;
+    color: white;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
+    text-align: center;
+    color: #d9b6ce;
+    padding: 30px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 50px 15px;
+    color: #e7a9ce;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .header {
+        padding-top: 55px;
+    }
+
+    nav {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">♡ Our Memories</div>
+    <a href="index.html">← Back to Home</a>
+</nav>
+
+<!-- HEADER -->
+
+<section class="header">
+
+    <small>— LITTLE MOMENTS, BIG MEMORIES —</small>
+
+    <h1>
+        Our Beautiful <span>Memories</span>
+    </h1>
+
+    <p>
+        Every video holds a moment.
+        Every moment holds a story.
+        And every story reminds me of you. ❤️
+    </p>
+
+</section>
+
+<!-- VIDEO UPLOAD -->
+
+<div class="upload-area">
+
+    <div class="upload-icon">🎬</div>
+
+    <h2>Add Your Special Moments</h2>
+
+    <p>
+        Choose videos from your computer
+        and create your own collection of memories.
+    </p>
+
+    <label for="videoInput" class="upload-btn">
+        + Upload Videos
+    </label>
+
+    <input
+        type="file"
+        id="videoInput"
+        accept="video/*"
+        multiple
+    >
+
+</div>
+
+<!-- MEMORIES -->
+
+<section class="memories">
+
+    <h2 class="section-title">
+        Moments To Remember ♡
+    </h2>
+
+    <div class="video-grid" id="videoGrid">
+
+    </div>
+
+    <div class="empty" id="emptyMessage">
+        Your beautiful memories will appear here ❤️
+    </div>
+
+</section>
+
+<footer>
+    Made with endless love, just for you ❤️
+</footer>
+
+<script>
+
+const videoInput = document.getElementById("videoInput");
+const videoGrid = document.getElementById("videoGrid");
+const emptyMessage = document.getElementById("emptyMessage");
+
+videoInput.addEventListener("change", function() {
+
+    const files = Array.from(this.files);
+
+    files.forEach(file => {
+
+        if (!file.type.startsWith("video/")) {
+            return;
+        }
+
+        const videoURL = URL.createObjectURL(file);
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const video = document.createElement("video");
+        video.src = videoURL;
+        video.controls = true;
+        video.preload = "metadata";
+
+        const info = document.createElement("div");
+        info.className = "card-info";
+
+        const title = document.createElement("h3");
+        title.textContent = file.name.replace(/\.[^/.]+$/, "");
+
+        const description = document.createElement("p");
+        description.textContent = "A little piece of our beautiful story ❤️";
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Remove Video";
+
+        deleteBtn.addEventListener("click", function() {
+            video.pause();
+            URL.revokeObjectURL(videoURL);
+            card.remove();
+
+            emptyMessage.style.display =
+                videoGrid.children.length === 0 ? "block" : "none";
+        });
+
+        info.appendChild(title);
+        info.appendChild(description);
+        info.appendChild(deleteBtn);
+
+        card.appendChild(video);
+        card.appendChild(info);
+
+        videoGrid.appendChild(card);
+
+    });
+
+    emptyMessage.style.display =
+        videoGrid.children.length === 0 ? "block" : "none";
+
+    videoInput.value = "";
+
+});
+
+</script>
+
+</body>
+</html>
